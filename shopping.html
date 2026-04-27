@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Custom Shopping Cart</title>
+
+<style>
+body {
+    font-family: "Times New Roman", Times, serif; /* Font changed */
+    background-color: #e5e5e5;
+    margin: 0;
+}
+
+header {
+    text-align: center;
+    padding: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    background-color: #e75480;
+    color: white;
+}
+
+.container {
+    padding: 15px;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-family: "Times New Roman", Times, serif;
+}
+
+button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: "Times New Roman", Times, serif;
+}
+
+.add {
+    background: #e75480;
+    color: white;
+}
+
+.remove {
+    background: #555;
+    color: white;
+}
+
+.cart {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h3 {
+    color: #e75480;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #e75480;
+    text-align: center;
+    padding: 10px;
+    color: white;
+    font-size: 14px;
+    font-family: "Times New Roman", Times, serif;
+}
+</style>
+</head>
+
+<body>
+
+<header>🛒 Custom Shopping Cart</header>
+
+<div class="container">
+
+    <input type="text" id="itemName" placeholder="Enter Item Name">
+    <input type="number" id="itemPrice" placeholder="Enter Price">
+    <button class="add" onclick="addItem()">Add Item</button>
+
+    <div class="cart">
+        <h3>Your Cart</h3>
+        <ul id="cartList"></ul>
+        <h3>Total: ₹<span id="total">0</span></h3>
+    </div>
+
+</div>
+
+<footer>
+    Happy Shopping 🛍️ | Designed by S.Hema Sree
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addItem() {
+    let name = document.getElementById("itemName").value.trim();
+    let price = parseFloat(document.getElementById("itemPrice").value);
+
+    if (name === "" || isNaN(price) || price <= 0) {
+        alert("Enter valid item and price");
+        return;
+    }
+
+    cart.push({name, price});
+    total += price;
+
+    document.getElementById("itemName").value = "";
+    document.getElementById("itemPrice").value = "";
+
+    updateCart();
+}
+
+function removeItem(index) {
+    total -= cart[index].price;
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function updateCart() {
+    let list = document.getElementById("cartList");
+    list.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        let li = document.createElement("li");
+        li.style.margin = "8px 0";
+        li.innerHTML = `${item.name} - ₹${item.price} 
+        <button class="remove" onclick="removeItem(${index})">Remove</button>`;
+        list.appendChild(li);
+    });
+
+    document.getElementById("total").innerText = total.toFixed(2);
+}
+</script>
+
+</body>
+</html>
